@@ -298,7 +298,9 @@ def build_registered_index(musics: list[dict]) -> dict:
 # include と判断する）。2026-11-07 の旧方針（タイトルに「歌ってみた」が
 # あり同一タイトルの登録済み曲が無いショートは自動採用）は廃止。
 SHORT_SECONDS = 60
-SHORT_TITLE_RE = re.compile(r"ショート|#?shorts", re.I)
+SHORT_TITLE_RE = re.compile(
+    r"ショート|#?shorts|short\s*ver|shortcover|ショートカバー|ワンコーラス|1コーラス|サビだけ",
+    re.I)
 
 
 def is_short_form(meta: dict, title: str) -> bool:
