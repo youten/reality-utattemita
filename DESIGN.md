@@ -72,7 +72,7 @@
 
 - **日次更新**：Actionsのcron（＋手動実行）で自動。要確認が出たら review の decision 欄に include / exclude を書く（翌日の収集で自動反映。急ぐ場合は sync-ledger を手動実行）
 - **新規アーティスト追加**：artists.csv に行を追加し、backfill実行（全期間を収集→判定→要確認で判断）
-- **楽曲提供の追加**：台帳（annotations.csv）の該当行に provided=1 と credit を書く
+- **楽曲提供の追加**：台帳（annotations.csv）の該当行に provided=1 と credit を書く。楽曲提供の曲は全てオリジナルでもあるため、original=1 も一緒に付ける（2026-12-04 方針）
 - **一覧から外す**：台帳から行を削除する
 
 ## 移行データの状態（2026-11-06 時点、~/workspace/reality-utattemita/data/）
