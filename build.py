@@ -15,6 +15,9 @@ GitHub Pages 用の docs/index.html を作る。
 - レイアウトは PC 3ペイン／スマホ 1ペイン、サムネイルは大きめ（hqdefault）
 - 並び替えトグル（公開日順／追加日順）。追加日は musics.json の register_date
   を使い、追加日順のときだけカードに「追加 日付」を表示する（2026-11-10 追加）
+- 表示状態（フィルタ／並び替え／検索語）は query パラメータ
+  `filter`（all／original／provided）、`sort`（published／added）、`q` として
+  URLに保持し、共有されたURLから同じ表示を復元する（2026-12-03 追加）
 
 使い方: python3 build.py [--out docs]
 確認:  python3 build.py --out /tmp/utattemita-preview
@@ -237,7 +240,23 @@ dialog#about a{color:var(--accent)}
 
 PAGE_JS = """
 const q=document.getElementById('q'), cards=[...document.querySelectorAll('.card')];
-let f='all';
+const params=new URLSearchParams(location.search);
+const FILTER_VALUES={all:'all',orig:'orig',original:'orig',prov:'prov',provided:'prov'};
+const SORT_VALUES={pub:'pub',published:'pub',reg:'reg',added:'reg'};
+let f=FILTER_VALUES[params.get('filter')]||'all';
+let s=SORT_VALUES[params.get('sort')]||'pub';
+q.value=params.get('q')||'';
+function updateURL(){
+  const next=new URLSearchParams();
+  next.set('filter',f==='orig'?'original':f==='prov'?'provided':'all');
+  next.set('sort',s==='reg'?'added':'published');
+  next.set('q',q.value.trim());
+  history.replaceState(null,'',location.pathname+'?'+next.toString()+location.hash);
+}
+function syncButtons(){
+  for(const x of document.querySelectorAll('[data-f]'))x.classList.toggle('on',x.dataset.f===f);
+  for(const x of document.querySelectorAll('[data-s]'))x.classList.toggle('on',x.dataset.s===s);
+}
 function apply(){
   const t=q.value.trim().toLowerCase();
   let n=0;
@@ -247,12 +266,13 @@ function apply(){
     c.style.display=(okText&&okF)?'':'none'; if(okText&&okF)n++;
   }
   document.getElementById('count').textContent=n+'件';
+  updateURL();
 }
 q.addEventListener('input',apply);
 for(const b of document.querySelectorAll('[data-f]')){
   b.addEventListener('click',()=>{
     f=b.dataset.f;
-    for(const x of document.querySelectorAll('[data-f]'))x.classList.toggle('on',x===b);
+    syncButtons();
     apply();
   });
 }
@@ -260,7 +280,6 @@ const grid=document.querySelector('.grid');
 cards.forEach((c,i)=>c.dataset.i=i);
 function dkey(v){const p=(v||'').split('/').map(Number);
   return (p[0]||0)*10000+(p[1]||0)*100+(p[2]||0);}
-let s='pub';
 function sortCards(){
   const sorted=[...cards].sort((a,b)=>{
     if(s==='reg'){
@@ -272,14 +291,17 @@ function sortCards(){
   });
   for(const c of sorted)grid.appendChild(c);
   document.body.classList.toggle('sort-reg',s==='reg');
+  syncButtons();
 }
 for(const b of document.querySelectorAll('[data-s]')){
   b.addEventListener('click',()=>{
     s=b.dataset.s;
-    for(const x of document.querySelectorAll('[data-s]'))x.classList.toggle('on',x===b);
     sortCards();
+    updateURL();
   });
 }
+syncButtons();
+sortCards();
 apply();
 const dlg=document.getElementById('about');
 document.getElementById('about-open').addEventListener('click',()=>dlg.showModal());

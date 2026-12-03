@@ -66,6 +66,7 @@
 4. 動画IDで重複排除して `musics.json` を更新
 5. sync.py（日次では収集の前後、手動では sync-ledger アクション）が review の判断を取り込み、台帳を整える → build.py が台帳＋事実からHTML再生成 → 自動commit → GitHub Pages公開
 5. 「楽曲提供」は独立ページを持たず、一覧のフィルタとバッジで表示する（2026-11-06 のデザイン変更で provided.html は廃止）。追跡対象外アーティストへの提供曲6件は、他の曲をリストアップしない方針のため artists には入れず、musics.json に静的に保持して表示する（2026-11-06 方針決定。一時 channel 追加して取り込んだが同日中に戻した）
+6. 一覧の表示状態はURLの query パラメータで共有できる：`filter`（all／original／provided）、`sort`（published／added）、`q`（検索語）を読み取って初期表示を復元し、操作に合わせて `history.replaceState` でURLを更新する（2026-12-03 追加）
 
 ## 運用手順
 
