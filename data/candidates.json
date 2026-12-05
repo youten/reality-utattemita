@@ -27,6 +27,20 @@
   "watch_url": "https://www.youtube.com/watch?v=B62vAUnsXQk",
   "youtube_url": "https://www.youtube.com/c/nonohanareala"
  },
+ "BSRiRpkhP98": {
+  "decision": "review",
+  "decision_reason": "ショート動画（原則リスト対象外）",
+  "name": "式部めぐり",
+  "publish_date": "2026/12/04",
+  "reality_url": "https://reality.app/profile/65502d82",
+  "register_date": "2026/12/05",
+  "source": "channel",
+  "title": "韓国語勉強中なので、#TAK さんの「#MTMTM」歌ってみた！📱💭💕 #cover",
+  "twitter_url": "https://twitter.com/ShikibuMeguri",
+  "video_id": "BSRiRpkhP98",
+  "watch_url": "https://www.youtube.com/watch?v=BSRiRpkhP98",
+  "youtube_url": "https://www.youtube.com/ShikibuMeguri"
+ },
  "JakRBMkpgHI": {
   "decision": "review",
   "decision_reason": "楽曲そのものではない可能性（紹介クリップ）",
@@ -96,5 +110,19 @@
   "video_id": "nTVof97ut4o",
   "watch_url": "https://www.youtube.com/watch?v=nTVof97ut4o",
   "youtube_url": "https://www.youtube.com/channel/UCaZD7cWNVpFkR37XV6emgaA"
+ },
+ "tDn1ymjkuKc": {
+  "decision": "review",
+  "decision_reason": "採用語・除外語なし",
+  "name": "毬猫しゃこ marine shako",
+  "publish_date": "2026/12/04",
+  "reality_url": "https://reality.app/profile/bc364987",
+  "register_date": "2026/12/05",
+  "source": "channel",
+  "title": "音質改善したら別人級に化けた",
+  "twitter_url": "https://twitter.com/nyan1221nyan",
+  "video_id": "tDn1ymjkuKc",
+  "watch_url": "https://www.youtube.com/watch?v=tDn1ymjkuKc",
+  "youtube_url": "https://www.youtube.com/@marineshako1209"
  }
 }
