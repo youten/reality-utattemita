@@ -1,1 +1,44 @@
-{}
+{
+ "IVrzAuuKnCo": {
+  "decision": "review",
+  "decision_reason": "重複候補（同一タイトルの登録済み: ロンリーユニバース covered by ウィズ【歌ってみた】 / 2026/12/25）",
+  "name": "ウィズ",
+  "publish_date": "2026/12/28",
+  "reality_url": "https://reality.app/profile/946f06f5",
+  "register_date": "2026/12/29",
+  "source": "channel",
+  "title": "ロンリーユニバース(cover) #歌ってみた #ボカロ",
+  "twitter_url": "https://x.com/with_REALITY_",
+  "video_id": "IVrzAuuKnCo",
+  "watch_url": "https://www.youtube.com/watch?v=IVrzAuuKnCo",
+  "youtube_url": "https://www.youtube.com/@with_dayo"
+ },
+ "Z-qAqC0pXnQ": {
+  "decision": "review",
+  "decision_reason": "採用語・除外語なし",
+  "name": "紫月せいら",
+  "publish_date": "2026/12/28",
+  "reality_url": "https://reality.app/profile/e877bb04",
+  "register_date": "2026/12/29",
+  "source": "channel",
+  "title": "もう離れてあげない💢💢 #新人vtuber #個人vtuber #おすすめにのりたい #推しをお探しですか",
+  "twitter_url": "https://x.com/seira_S_v",
+  "video_id": "Z-qAqC0pXnQ",
+  "watch_url": "https://www.youtube.com/watch?v=Z-qAqC0pXnQ",
+  "youtube_url": "https://www.youtube.com/@seira.shizuki"
+ },
+ "r1HWpejwsSg": {
+  "decision": "review",
+  "decision_reason": "ショート動画（原則リスト対象外）",
+  "name": "ZENONN",
+  "publish_date": "2026/12/28",
+  "reality_url": "https://reality.app/profile/432f8d40",
+  "register_date": "2026/12/29",
+  "source": "channel",
+  "title": "準備中のVSingerが「愚図愚図 - 平田義久」歌ってみた",
+  "twitter_url": "https://x.com/ZENONN_official",
+  "video_id": "r1HWpejwsSg",
+  "watch_url": "https://www.youtube.com/watch?v=r1HWpejwsSg",
+  "youtube_url": "https://www.youtube.com/@ZENONN_official"
+ }
+}
